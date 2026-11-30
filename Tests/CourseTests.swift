@@ -57,18 +57,18 @@ final class CourseTests: XCTestCase {
         XCTAssertEqual(course.subCourses[0].tees["Black"]?.male?.rating, 37.6)
     }
 
-    func testSourceIdsAreStringsInJSON() throws {
+    func testSourceIDsAreStringsInJSON() throws {
         let course = Course(
             name: "Test Course",
-            sourceIds: ["19198", "abc-123"],
+            sourceIDs: ["19198", "abc-123"],
             location: CourseLocation(address: "", city: "", state: "", country: "", coordinate: Coordinate(lat: 0, lon: 0))
         )
         let data = try JSONEncoder().encode(course)
         let json = try JSONSerialization.jsonObject(with: data) as! [String: Any]
-        XCTAssertEqual(json["sourceIds"] as? [String], ["19198", "abc-123"])
+        XCTAssertEqual(json["sourceIDs"] as? [String], ["19198", "abc-123"])
 
         let decoded = try JSONDecoder().decode(Course.self, from: data)
-        XCTAssertEqual(decoded.sourceIds, ["19198", "abc-123"])
+        XCTAssertEqual(decoded.sourceIDs, ["19198", "abc-123"])
     }
 
     func testSourceRoundTrip() throws {
@@ -83,6 +83,38 @@ final class CourseTests: XCTestCase {
 
         let decoded = try JSONDecoder().decode(Course.self, from: data)
         XCTAssertEqual(decoded.source, .openGolfAPI)
+    }
+
+    func testCourseWithoutSourceOrSourceIDs() throws {
+        let course = Course(
+            name: "Test Course",
+            location: CourseLocation(address: "", city: "", state: "", country: "", coordinate: Coordinate(lat: 0, lon: 0))
+        )
+        let data = try JSONEncoder().encode(course)
+        let json = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        XCTAssertNil(json["source"])
+        XCTAssertNil(json["sourceIDs"])
+
+        let decoded = try JSONDecoder().decode(Course.self, from: data)
+        XCTAssertNil(decoded.source)
+        XCTAssertNil(decoded.sourceIDs)
+    }
+
+    /// JSON written before `source` and `sourceIDs` existed still decodes, and its
+    /// `golfCourseAPIIds` key is ignored.
+    func testOldJSONWithGolfCourseAPIIdsDecodes() throws {
+        let course = Course(
+            name: "Test Course",
+            location: CourseLocation(address: "", city: "", state: "", country: "", coordinate: Coordinate(lat: 0, lon: 0))
+        )
+        var json = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(course)) as! [String: Any]
+        json["golfCourseAPIIds"] = ["19198"]
+        let data = try JSONSerialization.data(withJSONObject: json)
+
+        let decoded = try JSONDecoder().decode(Course.self, from: data)
+        XCTAssertEqual(decoded, course)
+        XCTAssertNil(decoded.source)
+        XCTAssertNil(decoded.sourceIDs)
     }
 
     func testOSMIDRoundTrip() throws {

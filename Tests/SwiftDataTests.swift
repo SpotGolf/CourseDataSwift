@@ -140,12 +140,17 @@ final class SwiftDataTests: XCTestCase {
         XCTAssertEqual(try saveAndFetch(SourceRecord(.openGolfAPI))?.source, .openGolfAPI)
     }
 
+    func testCourseWithoutOptionalValues() throws {
+        let course = Course(name: "The Broadlands Golf Course", location: location)
+        XCTAssertEqual(try saveAndFetch(CourseRecord(course))?.course, course)
+    }
+
     func testCourse() throws {
         let course = Course(
             name: "The Broadlands Golf Course",
             clubName: "Broadlands",
             source: .openGolfAPI,
-            sourceIds: ["19198"],
+            sourceIDs: ["19198"],
             osmID: "w555555555",
             location: location,
             tees: [TeeDefinition(name: "Blue", color: "#0000FF")],
