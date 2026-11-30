@@ -8,7 +8,7 @@ Add CourseDataSwift as a dependency in your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/SpotGolf/CourseDataSwift.git", from: "1.0.0")
+    .package(url: "https://github.com/SpotGolf/CourseDataSwift.git", from: "0.10.0")
 ]
 ```
 
@@ -57,4 +57,3 @@ When you add or remove a course, update `Data/index.json` and increment the numb
 ## License
 
 - **Code** (Swift library): [MIT](LICENSE)
-- **Data** (course JSON files): [CC0 1.0 Universal](Data/LICENSE)

@@ -181,7 +181,7 @@ final class RoundTests: XCTestCase {
     // MARK: - Handicaps
 
     func testHandicapsAtAClubWithThreeNines() {
-        // Each result is the handicap row Golf Course API gives for that pair.
+        // Each result is the handicap row the source data gives for that pair.
         XCTAssertEqual(
             interlocken.handicaps(subCourseIndices: [0, 1], gender: .male),
             [7, 13, 1, 15, 3, 9, 11, 5, 17] + [10, 16, 12, 8, 6, 18, 2, 14, 4]

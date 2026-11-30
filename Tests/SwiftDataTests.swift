@@ -37,6 +37,11 @@ import CourseDataSwift
     init(_ gender: Gender) { self.gender = gender }
 }
 
+@Model final class SourceRecord {
+    var source: CourseSource
+    init(_ source: CourseSource) { self.source = source }
+}
+
 @Model final class CourseRecord {
     var course: Course
     init(_ course: Course) { self.course = course }
@@ -131,11 +136,16 @@ final class SwiftDataTests: XCTestCase {
         XCTAssertEqual(try saveAndFetch(GenderRecord(.female))?.gender, .female)
     }
 
+    func testCourseSource() throws {
+        XCTAssertEqual(try saveAndFetch(SourceRecord(.openGolfAPI))?.source, .openGolfAPI)
+    }
+
     func testCourse() throws {
         let course = Course(
             name: "The Broadlands Golf Course",
             clubName: "Broadlands",
-            golfCourseAPIIds: ["19198"],
+            source: .openGolfAPI,
+            sourceIds: ["19198"],
             osmID: "w555555555",
             location: location,
             tees: [TeeDefinition(name: "Blue", color: "#0000FF")],
