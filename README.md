@@ -8,7 +8,7 @@ Add CourseDataSwift as a dependency in your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/SpotGolf/CourseDataSwift.git", from: "0.11.0")
+    .package(url: "https://github.com/SpotGolf/CourseDataSwift.git", from: "0.12.0")
 ]
 ```
 

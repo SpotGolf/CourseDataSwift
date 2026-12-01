@@ -117,12 +117,6 @@ public struct Course: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var name: String
     public var clubName: String
-    /// The API this course's data was pulled from. `nil` when it is not known. Left out of the
-    /// JSON when `nil`.
-    public var source: CourseSource?
-    /// The IDs of this course in the APIs its data came from. An ID can be from any API. `nil`
-    /// when there are none. Left out of the JSON when `nil`.
-    public var sourceIDs: [String]?
     /// The OpenStreetMap `leisure=golf_course` element for this course, in short form: `n`, `w`,
     /// or `r` for a node, way, or relation, followed by its ID, such as `w123456789`. `nil` when
     /// the course is not in OpenStreetMap. Left out of the JSON when `nil`.
@@ -141,8 +135,6 @@ public struct Course: Identifiable, Codable, Hashable, Sendable {
         id: UUID = UUID(),
         name: String,
         clubName: String = "",
-        source: CourseSource? = nil,
-        sourceIDs: [String]? = nil,
         osmID: String? = nil,
         location: CourseLocation,
         tees: [TeeDefinition] = [],
@@ -153,8 +145,6 @@ public struct Course: Identifiable, Codable, Hashable, Sendable {
         self.id = id
         self.name = name
         self.clubName = clubName
-        self.source = source
-        self.sourceIDs = sourceIDs
         self.osmID = osmID
         self.location = location
         self.tees = tees
